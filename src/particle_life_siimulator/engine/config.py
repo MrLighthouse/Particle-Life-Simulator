@@ -11,7 +11,7 @@ class SimulationConfig:
     Stores constants for the simulation
     """
 
-    def __init__(self, num_particles=100, seed=45239, num_types=4):
+    def __init__(self, num_particles, num_types, seed):
         self.num_particles = num_particles
         self.seed = seed
         self.num_types = num_types
