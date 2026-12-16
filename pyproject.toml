@@ -10,6 +10,9 @@ dependencies = [
     "ruff>=0.17.5",
 ]
 
+[project.scripts]
+particle-life-siimulator = "particle_life_siimulator:main"
+
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"

@@ -2,7 +2,6 @@
 num_particles = 100
 num_types = 4
 seed = 123456789
-max_distance = 100.0 
 world_size = 100
 
 [Interaction]

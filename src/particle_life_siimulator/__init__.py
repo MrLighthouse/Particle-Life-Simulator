@@ -1,2 +1,3 @@
-def hello() -> str:
-    return "Hello from particle-life-simulator!"
+from particle_life_siimulator.engine.interaction import main
+
+__all__ = ["main"]
