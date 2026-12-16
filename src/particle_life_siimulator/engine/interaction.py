@@ -17,7 +17,7 @@ def simulation_step(
     distance_norm = distance / config.interaction_radius
 
     attraction = config.interaction_matrix[
-        particles.type[:, None], particles.type[None, :]
+        particles.type[:, None], particles.type[None, :] # type: ignore
     ]
 
     valid = (0.0 < distance) & (distance_norm < 1.0)
@@ -45,7 +45,7 @@ def simulation_step(
     pos[:] = (pos + vel) % config.world_size
 
 
-if __name__ == "__main__":
+def main():
     config = load_config()
     state = ParticleState(config)
     for _ in range(100):
