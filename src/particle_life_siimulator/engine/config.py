@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 
 DEFAULT_CONFIG_PATH = (
-    Path(__file__).resolve().parents[2] / "configs" / "default_config.toml"
+    Path(__file__).resolve().parents[3] / "configs" / "default_config.toml"
 )
 
 
@@ -33,7 +33,7 @@ class SimulationConfig:
         self.frictions_coefficient = frictions_coefficient
 
 
-def load_config(self, path=DEFAULT_CONFIG_PATH):
+def load_config(path=DEFAULT_CONFIG_PATH):
     """
     Loads configuration from configs
     """

@@ -2,21 +2,20 @@ import numpy as np
 
 from .config import SimulationConfig
 from .particles import ParticleState
+from .config import load_config
 
-CONFIG = SimulationConfig()
 
-
-def simulation_step(particles: ParticleState, threshold: float = 0.4) -> None:
+def simulation_step(particles: ParticleState, config: SimulationConfig, threshold: float = 0.4) -> None:
     pos = particles.position
     vel = particles.velocity
     difference = pos[None, :, :] - pos[:, None, :]
-    difference = difference - CONFIG.world_size * np.round(
-        difference / CONFIG.world_size
+    difference = difference - config.world_size * np.round(
+        difference / config.world_size
     )
     distance = np.linalg.norm(difference, axis=2)
-    distance_norm = distance / CONFIG.interaction_radius
+    distance_norm = distance / config.interaction_radius
 
-    attraction = CONFIG.interaction_matrix[
+    attraction = config.interaction_matrix[
         particles.type[:, None], particles.type[None, :]
     ]
 
@@ -41,5 +40,12 @@ def simulation_step(particles: ParticleState, threshold: float = 0.4) -> None:
     pairwise_forces = difference * (forces * inverse_distance)[:, :, None]
     total_forces = np.sum(pairwise_forces, axis=1)
 
-    vel[:] = vel * CONFIG.frictions_coefficient + total_forces
-    pos[:] = (pos + vel) % CONFIG.world_size
+    vel[:] = vel * config.frictions_coefficient + total_forces
+    pos[:] = (pos + vel) % config.world_size
+
+if __name__ == "__main__":
+    config = load_config()
+    state = ParticleState(config)
+    for _ in range(100):
+        simulation_step(state, config)
+        print(state.velocity)
