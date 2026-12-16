@@ -25,7 +25,7 @@ a \cdot \left(1- \dfrac{|2q - 1 - \beta|}{1 - \beta}\right), & \text{if } \beta 
 0, & \text{if } q \le 0 \space\text{or } q \ge 1
 \end{cases}$$
 
-![Force function](docs/png/force_function.png)
+![Force function](png/force_function.png)
 
 ## Sinmulationconfig
 Class for storing simulation parameters. Additionally loads in presets from configs.
@@ -40,4 +40,4 @@ Class for storing simulation parameters. Additionally loads in presets from conf
 
 ---
 
-![Architecture](docs/png/architecture.png)
+![Architecture](png/architecture.png)
