@@ -15,24 +15,30 @@ class SimulationConfig:
 
     def __init__(
         self,
-        num_particles=100,
-        seed=45239,
-        num_types=4,
-        max_distance=100.0,
-        interaction_matrix=None,
+        num_particles,
+        num_types,
+        seed,
+        world_size,
+        interaction_matrix,
+        interaction_radius,
+        frictions_coefficient,
     ):
+
         self.num_particles = num_particles
         self.seed = seed
         self.num_types = num_types
-        self.max_distance = max_distance
-        self.interaction_matrix = np.array(interaction_matrix, dtype=float)
+        self.world_size = world_size
+        self.interaction_matrix = np.array(interaction_matrix)
+        self.interaction_radius = interaction_radius
+        self.frictions_coefficient = frictions_coefficient
 
 
 def load_config(path=DEFAULT_CONFIG_PATH):
+    """
+    Loads configuration from configs
+    """
+
     with path.open("rb") as f:
         config = tomllib.load(f)
 
-    return SimulationConfig(
-        **config["Simulation"],
-        interaction_matrix=config["Interaction"]["matrix"],
-    )
+        return SimulationConfig(**config["Simulation"], **config["Interaction"])

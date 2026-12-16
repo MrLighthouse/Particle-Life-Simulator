@@ -3,12 +3,15 @@ num_particles = 100
 num_types = 4
 seed = 123456789
 max_distance = 100.0 
+world_size = 100
 
 [Interaction]
-
-matrix = [
+interaction_radius = 15.0
+frictions_coefficient = 0.80
+interaction_matrix = [
     [ 0.5, -0.3,  0.8,  0.0],
     [-0.7,  0.2,  0.0,  0.4],
     [ 0.1,  0.6, -0.4, -0.2],
     [ 0.0, -0.5,  0.7,  0.3],
 ]
+
