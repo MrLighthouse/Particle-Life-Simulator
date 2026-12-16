@@ -1,11 +1,12 @@
 import numpy as np
 
-from .config import SimulationConfig
+from .config import SimulationConfig, load_config
 from .particles import ParticleState
-from .config import load_config
 
 
-def simulation_step(particles: ParticleState, config: SimulationConfig, threshold: float = 0.4) -> None:
+def simulation_step(
+    particles: ParticleState, config: SimulationConfig, threshold: float = 0.4
+) -> None:
     pos = particles.position
     vel = particles.velocity
     difference = pos[None, :, :] - pos[:, None, :]
@@ -42,6 +43,7 @@ def simulation_step(particles: ParticleState, config: SimulationConfig, threshol
 
     vel[:] = vel * config.frictions_coefficient + total_forces
     pos[:] = (pos + vel) % config.world_size
+
 
 if __name__ == "__main__":
     config = load_config()
