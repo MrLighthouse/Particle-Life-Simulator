@@ -2,6 +2,7 @@
 num_particles = 100
 num_types = 4
 seed = 123456789
+max_distance = 100.0 
 world_size = 100
 
 [Interaction]
@@ -13,3 +14,4 @@ interaction_matrix = [
     [ 0.1,  0.6, -0.4, -0.2],
     [ 0.0, -0.5,  0.7,  0.3],
 ]
+
