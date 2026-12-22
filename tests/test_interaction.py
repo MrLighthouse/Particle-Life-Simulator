@@ -29,6 +29,8 @@ def velocity_after_one_step(x0, x1):
     """Puts two particles on a line and returns the x-velocity of the first."""
     config = load_config()
     config.num_particles = 2
+    config.world_size = 100  # fixed values: the test must not depend on the TOML
+    config.interaction_radius = 15.0
     state = ParticleState(config)
 
     state.type[:] = 0
