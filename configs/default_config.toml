@@ -1,8 +1,8 @@
 [Simulation]
-num_particles = 100
+num_particles = 500
 num_types = 4
 seed = 123456789
-world_size = 100
+world_size = 200
 
 [Interaction]
 interaction_radius = 15.0
